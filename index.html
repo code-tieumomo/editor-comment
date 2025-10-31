@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IELTS Writing Review</title>
+
+    <!-- TinyMCE v6 (CDN) -->
+    <script
+      src="https://cdn.tiny.cloud/1/ayj6d7gamur3nj5eyg1yk9qrpkv8ngbv6aqhtek4owi2a998/tinymce/6/tinymce.min.js"
+      referrerpolicy="origin"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      :root {
+        /* Light theme palette */
+        --bg: #f8fafc; /* slate-50 */
+        --panel: #ffffff; /* white */
+        --panel-2: #ffffff; /* white */
+        --text: #0f172a; /* slate-900 */
+        --muted: #475569; /* slate-600 */
+        --accent: #2563eb; /* blue-600 */
+        --border: #e2e8f0; /* slate-200 */
+        --good: #16a34a; /* green-600 */
+        --warn: #d97706; /* amber-600 */
+        --bad: #dc2626; /* red-600 */
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, Noto Sans, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+      .panel {
+        background: linear-gradient(
+          180deg,
+          var(--panel) 0%,
+          var(--panel-2) 100%
+        );
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+        overflow: hidden;
+        min-height: 0; /* allow children to size */
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(
+          180deg,
+          rgba(2, 6, 23, 0.02),
+          rgba(2, 6, 23, 0)
+        );
+      }
+      header h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      .left {
+        width: 66.6667%;
+        display: flex;
+        flex-direction: column;
+      }
+      .editor-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 420px;
+        padding: 8px 12px 16px 12px;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px 10px;
+        background: rgba(2, 6, 23, 0.04);
+      }
+      .right {
+        width: 33.3333%;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .list {
+        overflow: auto;
+        padding: 8px 12px 16px 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: linear-gradient(
+          180deg,
+          rgba(2, 6, 23, 0.02),
+          rgba(2, 6, 23, 0)
+        );
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .card .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .row-right { display: flex; align-items: center; gap: 8px; }
+      .card .title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .card .date {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .card .criterion {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .card .comment {
+        margin: 8px 0 6px;
+        font-size: 13px;
+      }
+      .tags {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* two equal columns: Gốc | Thay */
+        gap: 6px;
+        overflow: hidden; /* prevent bleed outside card */
+        min-width: 0;
+      }
+      .tag {
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px dashed #d1d5db;
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;      /* keep on one line */
+        overflow: hidden;         /* enable ellipsis */
+        text-overflow: ellipsis;  /* truncate long content */
+        min-width: 0;             /* allow shrink inside grid cell */
+        display: block;
+      }
+      .actions { display: flex; gap: 8px; }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .btn:hover { box-shadow: 0 1px 0 rgba(2,6,23,0.06), 0 0 0 3px rgba(37,99,235,0.08) inset; }
+      .btn-danger { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+      .btn-danger:hover { background: #fee2e2; }
+      .btn-icon { width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+      .tag-red {
+        color: #991b1b; /* red-800 */
+        border-color: #ef4444; /* red-500 */
+        background: rgba(239, 68, 68, 0.16);
+        border-style: solid;
+        font-weight: 600;
+      }
+      .tag-green {
+        color: #065f46; /* emerald-800 */
+        border-color: #10b981; /* green-500 */
+        background: rgba(16, 185, 129, 0.16);
+        border-style: solid;
+        font-weight: 600;
+      }
+      .score {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .score.good {
+        color: var(--good);
+      }
+      .score.warn {
+        color: var(--warn);
+      }
+      .score.bad {
+        color: var(--bad);
+      }
+
+      /* Inline annotation styling */
+      .annot {
+        display: inline-flex;
+        gap: 6px;
+        align-items: baseline;
+        padding: 0 2px;
+      }
+      .annot-orig {
+        background: rgba(220, 38, 38, 0.12); /* red-600 */
+        border: 1px solid #ef4444; /* red-500 */
+        color: #991b1b; /* red-800 */
+        border-radius: 4px;
+        padding: 0 4px;
+        text-decoration: line-through;
+      }
+      .annot-repl {
+        background: rgba(22, 163, 74, 0.12); /* green-600 */
+        border: 1px solid #10b981; /* green-500 */
+        color: #065f46; /* emerald-800 */
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      .annot-note-only {
+        background: rgba(217, 119, 6, 0.14); /* amber-600 */
+        border: 1px solid #f59e0b; /* amber-500 */
+        color: #92400e; /* amber-800 */
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+
+      .tox .tox-form__group {
+        margin-bottom: 8px !important;
+      }
+
+      .tox .tox-label {
+        font-weight: 600 !important;
+        margin-bottom: 6px;
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        body {
+          flex-direction: column;
+        }
+        .left,
+        .right {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Left: Essay Editor -->
+    <section class="panel left" aria-label="Student essay editor">
+      <header>
+        <h2>Student Essay • IELTS Writing Task 2</h2>
+        <div class="meta">
+          <span class="pill" id="wc-pill"
+            >Words: <strong id="wordCount">0</strong></span
+          >
+          <span class="pill"
+            >Autosave: <strong id="saveState">Idle</strong></span
+          >
+        </div>
+      </header>
+      <div class="editor-wrap">
+        <textarea id="essay" aria-label="Essay editor"></textarea>
+      </div>
+    </section>
+
+    <!-- Right: Annotations List -->
+    <aside class="panel right" aria-label="Annotations list">
+      <header>
+        <h2>Nhận xét trong bài</h2>
+        <div class="meta">
+          <span class="pill" id="countAnnots">0 items</span>
+        </div>
+      </header>
+      <div class="list" id="annotList"></div>
+    </aside>
+
+    <script>
+      // ---- TinyMCE Setup ----
+      const initialEssay = `<p>It's widely seem that people spend more time away from their family.This essay will talk about some reasons why this happens and some bad effects it can make.</p>
+<p>There are some reasons why people stay far from their families. The first reason is work. Many people work long hours or have extra jobs to earn more money. In big cities, life is expensive, so they have to work more to pay for food, rent, and bills. For example, office workers sometimes finish work very late and have no time for dinner with their family. Aside from this, people move to big cities to study or work, so they live far from home. They want better education or jobs, but it means they can only visit their family a few times a year. For instance, many students from the countryside go to Hanoi or Ho Chi Minh City and only come home on holidays. Moreover, technology also makes people busy. They use phones and the Internet too much and forget to talk with family. People spend hours on social media or watching videos instead of chatting with parents or siblings. For example, teenagers often text friends online instead of helping their mother at home.</p>
+<p>&nbsp;</p>
+<p>This problem could have several negative effects. One of these is that people feel lonely and stressed because no one talks with them at home. When they come home tired, there is no one to share feelings with, so they become sad. For example, some workers eat alone every night and feel unhappy. Worse still, family members become not close. Parents and children do not understand each other well. They talk less, so they cannot share problems or give advice. For instance, children may not tell their parents about school problems. In addition, children can become bad because parents do not have time to teach them. When parents are busy, kids learn bad things from the Internet or friends. For example, some teenagers play games all night because no one tells them to stop.</p>
+<p>&nbsp;</p>
+<p>To summarize, there are some reasons why people spend less time with family, such as work, study, and technology. This trend is generally negative, with many bad effects on people and their families.</p>`;
+
+      // ---- Annotations persistence helpers ----
+      const ANNOT_KEY = "essay-annotations";
+      let annotations = [];
+
+      function saveAnnotationsToStorage() {
+        try {
+          localStorage.setItem(ANNOT_KEY, JSON.stringify(annotations));
+        } catch {}
+      }
+      function loadAnnotationsFromStorage() {
+        try {
+          const raw = localStorage.getItem(ANNOT_KEY);
+          if (!raw) return null;
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : null;
+        } catch {
+          return null;
+        }
+      }
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+      function rebuildAnnotationsFromContent(editor) {
+        const body = editor.getBody();
+        const nodes = body ? body.querySelectorAll(".annot") : [];
+        const list = [];
+        nodes.forEach((node) => {
+          const id =
+            node.getAttribute("data-annot-id") ||
+            `a_${Math.random().toString(36).slice(2, 8)}`;
+          const comment = node.getAttribute("data-comment") || "";
+          const origNode = node.querySelector(".annot-orig");
+          const replNode = node.querySelector(".annot-repl");
+          const noteOnlyNode = node.querySelector(".annot-note-only");
+          let orig = "";
+          let repl = "";
+          if (noteOnlyNode) {
+            orig = noteOnlyNode.textContent?.trim() || "";
+            repl = "";
+          } else {
+            orig = origNode?.textContent?.trim() || "";
+            repl = replNode?.textContent?.trim() || "";
+          }
+          list.push({
+            id,
+            original: orig,
+            replacement: repl,
+            comment,
+            createdAt: todayISO(),
+          });
+        });
+        return list;
+      }
+
+      tinymce.init({
+        selector: "#essay",
+        plugins: "wordcount lists link autoresize",
+        toolbar:
+          "undo redo | bold italic underline | bullist numlist | link | removeformat | annotateBtn",
+        menubar: false,
+        statusbar: true,
+        skin: "oxide",
+        content_css: "default",
+        // Ensure annotation styles appear inside the editor iframe
+        content_style: `
+          .annot{display:inline-flex;gap:6px;align-items:baseline;padding:0 2px;}
+          .annot-orig{background: rgba(220,38,38,0.12);border:1px solid #ef4444;color:#991b1b;border-radius:4px;padding:0 4px;text-decoration: line-through;}
+          .annot-repl{background: rgba(22,163,74,0.12);border:1px solid #10b981;color:#065f46;border-radius:4px;padding:0 4px;}
+          .annot-note-only{background: rgba(217,119,6,0.14);border:1px solid #f59e0b;color:#92400e;border-radius:4px;padding:0 4px;}
+        `,
+        // Keep our custom data attribute
+        allow_html_data_attributes: true,
+        extended_valid_elements: "span[class|title|data-annot-id|data-comment]",
+        min_height: 480,
+        autoresize_bottom_margin: 24,
+        setup: (editor) => {
+          // Register toolbar button and context toolbar to annotate selections
+          editor.ui.registry.addButton("annotateBtn", {
+            icon: "comment",
+            tooltip: "Thêm nhận xét & thay thế",
+            onAction: () => openAnnotationDialog(editor),
+          });
+
+          editor.ui.registry.addContextToolbar("annotateCtx", {
+            predicate: () => !editor.selection.isCollapsed(),
+            items: "annotateBtn",
+            position: "selection",
+            scope: "node",
+          });
+
+          editor.on("init", () => {
+            // Load from localStorage if available
+            const saved = localStorage.getItem("essay-content");
+            editor.setContent(saved || initialEssay);
+            updateCounts(editor);
+
+            // Restore annotations from storage or rebuild from content markup
+            const stored = loadAnnotationsFromStorage();
+            if (stored) {
+              annotations = stored;
+            } else {
+              annotations = rebuildAnnotationsFromContent(editor);
+              saveAnnotationsToStorage();
+            }
+            renderAnnotations();
+          });
+
+          editor.on("input change undo redo SetContent", () => {
+            updateCounts(editor);
+            queueSave(editor.getContent());
+          });
+
+          // Removed auto-popup on selection for a less intrusive UX
+        },
+      });
+
+      // ---- Word count + autosave ----
+      let saveTimer = null;
+      function updateCounts(ed) {
+        // Compute word count from plain text to avoid depending on internal plugin APIs
+        const text = ed.getContent({ format: "text" }) || "";
+        const wc = (text.trim().match(/\b\w+\b/g) || []).length;
+        document.getElementById("wordCount").textContent = wc;
+      }
+      function queueSave(html) {
+        const saveState = document.getElementById("saveState");
+        saveState.textContent = "Saving…";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          localStorage.setItem("essay-content", html);
+          saveState.textContent = "Saved";
+          setTimeout(() => (saveState.textContent = "Idle"), 1200);
+        }, 450);
+      }
+
+      // (Đã xóa danh sách Teacher Evaluations mẫu)
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      // ---- Inline Annotations: data + UI ----
+      // annotations declared earlier for persistence
+      const annotListEl = document.getElementById("annotList");
+      const countAnnotsEl = document.getElementById("countAnnots");
+
+      function renderAnnotations() {
+        countAnnotsEl.textContent = `${annotations.length} items`;
+        annotListEl.innerHTML = annotations.map(annotCard).join("");
+      }
+
+      function annotCard(a) {
+        const hasComment = !!(a.comment && a.comment.trim());
+        const hasReplacement = !!(a.replacement && a.replacement.trim());
+        const commentHtml = hasComment
+          ? `<div class="comment">${escapeHtml(a.comment)}</div>`
+          : "";
+        const tagsHtml = `
+          <span class="tag tag-red">Gốc: ${escapeHtml(a.original)}</span>
+          ${
+            hasReplacement
+              ? `<span class="tag tag-green">Thay: ${escapeHtml(
+                  a.replacement
+                )}</span>`
+              : ""
+          }
+        `;
+        return `
+          <article class="card" data-go-annot="${a.id}" aria-label="Annotation ${a.id}">
+            <div class="row">
+              <div class="title">Nhận xét</div>
+              <div class="row-right">
+                <div class="date">${a.createdAt}</div>
+                <div class="actions">
+                  <button class="btn btn-danger btn-icon" data-delete-annot="${a.id}" title="Xóa nhận xét" aria-label="Xóa nhận xét">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 6h18"/>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                      <path d="M10 11v6"/>
+                      <path d="M14 11v6"/>
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            ${commentHtml}
+            <div class="tags">${tagsHtml}</div>
+          </article>
+        `;
+      }
+
+      annotListEl.addEventListener("click", (e) => {
+        const delBtn = e.target.closest('[data-delete-annot]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-delete-annot');
+          deleteAnnotation(id);
+          e.stopPropagation();
+          return;
+        }
+        const art = e.target.closest("[data-go-annot]");
+        if (!art) return;
+        focusAnnotation(art.getAttribute("data-go-annot"));
+      });
+
+      function focusAnnotation(id) {
+        const ed = tinymce.get("essay");
+        if (!ed) return;
+        const el = ed
+          .getBody()
+          .querySelector(`[data-annot-id="${CSS.escape(id)}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          ed.selection.select(el);
+          ed.focus();
+        }
+      }
+
+      function deleteAnnotation(id) {
+        const ed = tinymce.get('essay');
+        if (!ed) return;
+        const body = ed.getBody();
+        const node = body.querySelector(`[data-annot-id="${CSS.escape(id)}"]`);
+        ed.undoManager.transact(() => {
+          if (node) {
+            const origNode = node.querySelector('.annot-orig, .annot-note-only');
+            const original = (origNode ? origNode.textContent : node.textContent) || '';
+            const parent = node.parentNode;
+            const textNode = ed.getDoc().createTextNode(original);
+            parent.insertBefore(textNode, node);
+            node.remove();
+
+            // Clean up potential extra spaces around the restored text
+            const isText = (n) => n && n.nodeType === 3;
+            const prev = textNode.previousSibling;
+            const next = textNode.nextSibling;
+            if (isText(prev) && /\s$/.test(prev.nodeValue) && /^\s/.test(textNode.nodeValue)) {
+              textNode.nodeValue = textNode.nodeValue.replace(/^\s+/, '');
+            }
+            if (isText(next) && /\s$/.test(textNode.nodeValue) && /^\s/.test(next.nodeValue)) {
+              textNode.nodeValue = textNode.nodeValue.replace(/\s+$/, '');
+            }
+            body.normalize();
+          }
+        });
+        annotations = annotations.filter(x => x.id !== id);
+        renderAnnotations();
+        queueSave(ed.getContent());
+        saveAnnotationsToStorage();
+      }
+
+      let annotDialogOpen = false;
+      // Helper: detect if current selection spans across multiple block elements (e.g., paragraphs)
+      function isSelectionCrossBlock(editor) {
+        const rng = editor.selection.getRng();
+        if (!rng) return false;
+        const dom = editor.dom;
+        const startBlock = dom.getParent(rng.startContainer, (n) => dom.isBlock(n));
+        const endBlock = dom.getParent(rng.endContainer, (n) => dom.isBlock(n));
+        return !!(startBlock && endBlock && startBlock !== endBlock);
+      }
+      function openAnnotationDialog(editor, preferImmediate = true) {
+        if (annotDialogOpen) return;
+        const selectedText = (
+          editor.selection.getContent({ format: "text" }) || ""
+        ).trim();
+        if (!selectedText) return;
+        // Prevent annotating a selection that spans across multiple paragraphs/blocks
+        if (isSelectionCrossBlock(editor)) {
+          editor.windowManager.alert(
+            "Không thể thêm nhận xét cho vùng chọn đi qua nhiều đoạn văn (paragraph). Vui lòng tạo nhận xét riêng biệt trong từng đoạn."
+          );
+          return;
+        }
+        annotDialogOpen = true;
+        const id = `a_${Date.now().toString(36)}_${Math.random()
+          .toString(36)
+          .slice(2, 7)}`;
+
+        const dlg = editor.windowManager.open({
+          title: "Thêm nhận xét & thay thế",
+          body: {
+            type: "panel",
+            items: [
+              {
+                type: "htmlpanel",
+                html: `<div style="margin-bottom:8px;color:#a6b0c2">Đoạn đã chọn: <strong>${escapeHtml(
+                  selectedText
+                )}</strong></div>`,
+              },
+              { type: "textarea", name: "comment", label: "Nhận xét" },
+              { type: "input", name: "replacement", label: "Đoạn thay thế" },
+            ],
+          },
+          buttons: [
+            { type: "cancel", text: "Hủy" },
+            { type: "submit", text: "Chèn", primary: true },
+          ],
+          initialData: { comment: "", replacement: "" },
+          onSubmit: (api) => {
+            const data = api.getData();
+            const replacement = String(data.replacement || "").trim();
+            const comment = String(data.comment || "").trim();
+            if (!replacement && !comment) {
+              editor.windowManager.alert(
+                "Vui lòng nhập Nhận xét hoặc Đoạn thay thế"
+              );
+              return;
+            }
+            insertAnnotation(editor, {
+              id,
+              original: selectedText,
+              replacement,
+              comment,
+            });
+            api.close();
+          },
+          onClose: () => {
+            annotDialogOpen = false;
+          },
+        });
+      }
+
+      function insertAnnotation(
+        editor,
+        { id, original, replacement, comment }
+      ) {
+        const html = replacement
+          ? `<span class="annot" data-annot-id="${escapeHtml(id)}" data-comment="${escapeHtml(comment)}"><span class="annot-orig" title="Gốc">${escapeHtml(original)}</span><span class="annot-repl" title="Thay">${escapeHtml(replacement)}</span></span>`
+          : `<span class="annot" data-annot-id="${escapeHtml(id)}" data-comment="${escapeHtml(comment)}"><span class="annot-note-only" title="Nhận xét">${escapeHtml(original)}</span></span>`;
+        editor.selection.setContent(html.trim());
+        annotations.push({
+          id,
+          original,
+          replacement: replacement || "",
+          comment,
+          createdAt: todayISO(),
+        });
+        renderAnnotations();
+        queueSave(editor.getContent());
+        saveAnnotationsToStorage();
+      }
+
+      // Initial render for annotations
+      renderAnnotations();
+    </script>
+  </body>
+</html>
